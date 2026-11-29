@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { LOCALES } from '@/lib/i18n';
 import { DEFAULT_PRODUCTS } from '@/lib/products-data';
+import { getSiteUrl } from '@/lib/company';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://al-gamel.com';
+  const baseUrl = getSiteUrl();
   const staticRoutes = ['', '/about', '/products', '/quality', '/logistics', '/contact'];
 
   const entries: MetadataRoute.Sitemap = [];

@@ -13,3 +13,18 @@ export const COMPANY = {
     youtube: 'https://www.youtube.com/@%D8%A2%D9%84%D8%AC%D9%85%D9%8A%D9%84-%D9%8A2%D9%86',
   },
 } as const;
+
+/**
+ * Resolves the canonical public base URL for SEO metadata, sitemap, and robots.txt.
+ */
+export function getSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) {
+    return explicit.replace(/\/+$/, '');
+  }
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return `https://${vercelProd.replace(/\/+$/, '')}`;
+  }
+  return 'https://al-gamel.vercel.app';
+}
