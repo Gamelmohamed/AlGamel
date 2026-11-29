@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
-import { createRfq, readRfqs, updateRfqStatus, type RfqStatus } from '@/lib/storage';
+import { createRfq, readRfqs, updateRfqStatus, type RfqRecord, type RfqStatus } from '@/lib/storage';
 import { isAdminAuthorized } from '@/lib/admin-auth';
+import { sendRfqEmail } from '@/lib/mailer';
 
 const VALID_STATUSES: RfqStatus[] = [
   'New',
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
     }
 
-    const record = await createRfq({
+    const payload = {
       fullName: String(body.fullName).trim(),
       companyName: String(body.companyName).trim(),
       email: emailStr,
@@ -51,9 +52,43 @@ export async function POST(req: Request) {
       additionalNotes: String(body.additionalNotes || '').trim(),
       locale: String(body.locale || 'en'),
       source: String(body.source || 'website-rfq'),
-    });
+    };
 
-    return NextResponse.json({ success: true, inquiry: record }, { status: 201 });
+    let record: RfqRecord;
+    let savedToFile = false;
+    try {
+      record = await createRfq(payload);
+      savedToFile = true;
+    } catch (err) {
+      console.warn('Could not persist RFQ to local JSON file:', err);
+      const year = new Date().getFullYear();
+      const rand = String(Math.floor(1000 + Math.random() * 9000));
+      record = {
+        ...payload,
+        id: crypto.randomUUID(),
+        reference: `ALG-${year}-${rand}`,
+        status: 'New',
+        createdAt: new Date().toISOString(),
+      };
+    }
+
+    const emailResult = await sendRfqEmail(record);
+    if (!emailResult.sent) {
+      if (!emailResult.skipped) {
+        console.error('Failed to send RFQ email:', emailResult.error);
+      }
+      if (!savedToFile) {
+        return NextResponse.json(
+          { error: 'Unable to deliver inquiry right now. Please try again later.' },
+          { status: 500 }
+        );
+      }
+    }
+
+    return NextResponse.json(
+      { success: true, inquiry: record, emailSent: emailResult.sent },
+      { status: 201 }
+    );
   } catch {
     return NextResponse.json({ error: 'Invalid request payload' }, { status: 400 });
   }
