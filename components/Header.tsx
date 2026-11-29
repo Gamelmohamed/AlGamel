@@ -49,7 +49,7 @@ export default function Header({ locale, dict }: HeaderProps) {
           <img
             src="/images/logo-green-2x.png"
             alt="AL-GAMEL"
-            className="h-10 w-auto object-contain"
+            className="h-12 w-auto object-contain"
           />
           <div className="hidden sm:block">
             <div className="text-base font-bold tracking-wider text-[#173D2B]">AL-GAMEL</div>

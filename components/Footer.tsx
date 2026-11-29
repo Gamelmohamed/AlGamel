@@ -21,7 +21,7 @@ export default function Footer({ locale, dict }: FooterProps) {
               <img
                 src="/images/logo-white.png"
                 alt="AL-GAMEL"
-                className="h-11 w-auto object-contain"
+                className="h-14 w-auto rounded-xl bg-white p-1.5 object-contain shadow-sm"
               />
               <div>
                 <div className="text-lg font-bold tracking-wider">AL-GAMEL</div>
