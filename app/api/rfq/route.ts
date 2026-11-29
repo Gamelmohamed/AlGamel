@@ -74,9 +74,7 @@ export async function POST(req: Request) {
 
     const emailResult = await sendRfqEmail(record);
     if (!emailResult.sent) {
-      if (!emailResult.skipped) {
-        console.error('Failed to send RFQ email:', emailResult.error);
-      }
+      console.error('Failed to send RFQ email:', emailResult.error);
       if (!savedToFile) {
         return NextResponse.json(
           { error: 'Unable to deliver inquiry right now. Please try again later.' },

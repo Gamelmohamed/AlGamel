@@ -22,8 +22,8 @@ export interface EmailSendResult {
  * Sends an RFQ notification email via SMTP (defaults to Gmail SMTP).
  */
 export async function sendRfqEmail(record: RfqRecord): Promise<EmailSendResult> {
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS?.replace(/\s+/g, '');
 
   if (!user || !pass) {
     return {
@@ -33,9 +33,9 @@ export async function sendRfqEmail(record: RfqRecord): Promise<EmailSendResult> 
     };
   }
 
-  const host = process.env.SMTP_HOST || 'smtp.gmail.com';
+  const host = (process.env.SMTP_HOST || 'smtp.gmail.com').trim();
   const port = Number(process.env.SMTP_PORT || '465');
-  const to = process.env.RFQ_TO_EMAIL || DEFAULT_RFQ_RECIPIENT;
+  const to = (process.env.RFQ_TO_EMAIL || DEFAULT_RFQ_RECIPIENT).trim();
 
   const transporter = nodemailer.createTransport({
     host,
