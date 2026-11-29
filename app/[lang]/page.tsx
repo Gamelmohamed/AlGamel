@@ -35,20 +35,33 @@ export default async function HomePage({
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-[#173D2B] text-white">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-35"
+          className="absolute inset-0 bg-cover bg-center opacity-80"
           style={{ backgroundImage: "url('/images/hero.jpg')" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F291D]/95 via-[#173D2B]/85 to-[#173D2B]/55" />
+        <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-[#0F291D]/75 via-[#173D2B]/45 to-[#173D2B]/15" />
 
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
           <div className="max-w-3xl">
-            <span className="inline-block rounded-full border border-[#C6A15B]/50 bg-[#C6A15B]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#C6A15B]">
+            <span className="inline-block rounded-full border border-[#C6A15B]/60 bg-[#0F291D]/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#C6A15B] backdrop-blur-sm">
               {dict.hero.eyebrow}
             </span>
-            <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[3.4rem]">
+            <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span className="text-4xl font-black tracking-tight text-[#C6A15B] drop-shadow-md sm:text-6xl lg:text-7xl">
+                {locale === 'ar' ? 'آل جميل' : COMPANY.brand}
+              </span>
+              {locale === 'ar' && (
+                <span
+                  className="text-xl font-extrabold tracking-widest text-white/90 drop-shadow-sm sm:text-2xl"
+                  dir="ltr"
+                >
+                  {COMPANY.brand}
+                </span>
+              )}
+            </div>
+            <h1 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight drop-shadow-sm sm:text-4xl lg:text-[2.75rem]">
               {dict.hero.headline}
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 drop-shadow-sm sm:text-lg">
               {dict.hero.subheadline}
             </p>
 
