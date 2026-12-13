@@ -109,6 +109,12 @@ export interface Dictionary {
     }[];
     transparencyTitle: string;
     transparencyDesc: string;
+    engagementsEyebrow: string;
+    engagementsTitle: string;
+    engagementsEventBadge: string;
+    engagementsHeadline: string;
+    engagementsDesc: string;
+    engagementsCaption: string;
   };
   productsPage: {
     eyebrow: string;
@@ -393,6 +399,13 @@ const en: Dictionary = {
     transparencyTitle: 'Our Commitment to Accuracy',
     transparencyDesc:
       'We believe serious B2B partnerships start with honesty. We coordinate sourcing through vetted Egyptian agricultural partners and packing facilities rather than making exaggerated claims—ensuring every commitment we make is verifiable and deliverable.',
+    engagementsEyebrow: 'INTERNATIONAL PRESENCE',
+    engagementsTitle: 'Official Trade Forums & Diplomatic Engagements',
+    engagementsEventBadge: 'Egypt – Kenya Business Forum',
+    engagementsHeadline: 'Strengthening Egyptian–African Agricultural Trade',
+    engagementsDesc:
+      'AL-GAMEL actively participates in bilateral business forums and diplomatic trade initiatives to expand direct agricultural export channels across Africa, Europe, and global markets—connecting Egyptian growers with serious international importers.',
+    engagementsCaption: 'AL-GAMEL alongside H.E. the Ambassador of Kenya during the Egypt – Kenya Business Forum.',
   },
   productsPage: {
     eyebrow: 'PRODUCT CATALOG',
@@ -726,6 +739,13 @@ const ar: Dictionary = {
     transparencyTitle: 'التزامنا بالشفافية والمصداقية',
     transparencyDesc:
       'نؤمن أن الشراكة التجارية الجادة تبدأ بالوضوح. نحن ننسق التوريد عبر شركاء زراعيين ومحطات تعبئة معتمدة في مصر دون أي ادعاءات مبالغ فيها، لضمان أن كل التزام نقدمه قابل للتنفيذ والتحقق.',
+    engagementsEyebrow: 'الحضور الدولي',
+    engagementsTitle: 'المنتديات التجارية الرسمية والشراكات الدولية',
+    engagementsEventBadge: 'منتدى الأعمال المصري الكيني',
+    engagementsHeadline: 'تعزيز التبادل التجاري الزراعي بين مصر وإفريقيا',
+    engagementsDesc:
+      'تشارك آل جميل بفاعلية في منتديات الأعمال الثنائية واللقاءات الدبلوماسية التجارية لفتح قنوات تصدير مباشرة للمنتجات الزراعية المصرية نحو الأسواق الإفريقية والأوروبية والعالمية، وبناء علاقات ثقة مستدامة مع المستوردين الدوليين.',
+    engagementsCaption: 'مشاركة آل جميل مع سعادة سفير جمهورية كينيا خلال فعاليات منتدى الأعمال المصري الكيني.',
   },
   productsPage: {
     eyebrow: 'كتالوج المنتجات',
@@ -1055,6 +1075,13 @@ const ru: Dictionary = {
     transparencyTitle: 'Принцип честности и проверяемости',
     transparencyDesc:
       'Серьезный B2B-бизнес строится на фактах. Мы координируем закупки и упаковку через проверенных египетских партнеров без преувеличений — чтобы каждое наше обещание было реально выполнимым.',
+    engagementsEyebrow: 'МЕЖДУНАРОДНОЕ ПРИСУТСТВИЕ',
+    engagementsTitle: 'Официальные бизнес-форумы и торговые партнерства',
+    engagementsEventBadge: 'Бизнес-форум Египет – Кения',
+    engagementsHeadline: 'Развитие сельскохозяйственной торговли между Египтом и Африкой',
+    engagementsDesc:
+      'Компания AL-GAMEL активно участвует в двусторонних деловых форумах и дипломатических торговых инициативах, развивая прямые экспортные каналы египетской сельхозпродукции на рынки Африки, Европы и мира.',
+    engagementsCaption: 'Представитель AL-GAMEL с Его Превосходительством Послом Кении на Бизнес-форуме Египет – Кения.',
   },
   productsPage: {
     eyebrow: 'КАТАЛОГ ПРОДУКЦИИ',

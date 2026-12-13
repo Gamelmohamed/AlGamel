@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ShieldCheck, Target, Eye, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Target, Eye, CheckCircle2, ArrowRight, Globe2 } from 'lucide-react';
 import { isValidLocale, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
 
@@ -70,8 +70,46 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* Core Principles */}
+      {/* International Trade Forums & Partnerships */}
       <section className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 rounded-3xl border border-[#173D2B]/10 bg-[#F5F3EC]/60 p-6 sm:p-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[#173D2B]/15 bg-white shadow-md">
+                <img
+                  src="/images/egypt-kenya-forum.jpg"
+                  alt={dict.about.engagementsCaption}
+                  className="aspect-[680/780] w-full object-cover object-top"
+                />
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-[#252B27]/70">
+                {dict.about.engagementsCaption}
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C6A15B]/40 bg-[#173D2B] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#C6A15B]">
+                <Globe2 className="h-3.5 w-3.5" />
+                <span>{dict.about.engagementsEyebrow}</span>
+              </div>
+              <h2 className="mt-4 text-2xl font-bold text-[#173D2B] sm:text-3xl">
+                {dict.about.engagementsTitle}
+              </h2>
+              <div className="mt-4 inline-block rounded-lg bg-[#C6A15B]/15 px-3 py-1 text-xs font-bold text-[#173D2B]">
+                {dict.about.engagementsEventBadge}
+              </div>
+              <h3 className="mt-3 text-lg font-bold text-[#252B27] sm:text-xl">
+                {dict.about.engagementsHeadline}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-[#252B27]/80">
+                {dict.about.engagementsDesc}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Principles */}
+      <section className="bg-[#F5F3EC] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-[#173D2B] sm:text-3xl">
             {dict.about.principlesTitle}
@@ -80,7 +118,7 @@ export default async function AboutPage({
             {dict.about.principles.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-[#173D2B]/10 bg-[#F5F3EC]/50 p-6"
+                className="rounded-2xl border border-[#173D2B]/10 bg-white p-6 shadow-sm"
               >
                 <CheckCircle2 className="h-6 w-6 text-[#C6A15B]" />
                 <h3 className="mt-4 text-lg font-bold text-[#173D2B]">{item.title}</h3>
