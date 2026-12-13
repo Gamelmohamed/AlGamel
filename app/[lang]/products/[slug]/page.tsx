@@ -19,6 +19,7 @@ import { getProductBySlug } from '@/lib/storage';
 import { getLocalized } from '@/lib/products-data';
 import { COMPANY } from '@/lib/company';
 import RfqForm from '@/components/RfqForm';
+import ProductGallery from '@/components/ProductGallery';
 
 export const dynamic = 'force-dynamic';
 
@@ -114,31 +115,13 @@ export default async function ProductDetailPage({
         {/* Product Overview Card */}
         <div className="mt-6 grid gap-8 rounded-2xl border border-[#173D2B]/10 bg-white p-6 shadow-sm lg:grid-cols-12 lg:p-8">
           <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-xl bg-[#F5F3EC]">
-              <img
-                src={product.image}
-                alt={productName}
-                className="h-80 w-full object-cover sm:h-96"
-              />
-              <span
-                className={`absolute top-3 start-3 rounded-full px-3.5 py-1 text-xs font-bold ${badge.cls}`}
-              >
-                {badge.label}
-              </span>
-            </div>
-
-            {product.gallery && product.gallery.length > 1 && (
-              <div className="mt-3 grid grid-cols-4 gap-2">
-                {product.gallery.map((img) => (
-                  <img
-                    key={img}
-                    src={img}
-                    alt={productName}
-                    className="h-16 w-full rounded-lg border border-[#173D2B]/10 object-cover"
-                  />
-                ))}
-              </div>
-            )}
+            <ProductGallery
+              mainImage={product.image}
+              gallery={product.gallery}
+              productName={productName}
+              badgeLabel={badge.label}
+              badgeClass={badge.cls}
+            />
           </div>
 
           <div className="lg:col-span-7">
