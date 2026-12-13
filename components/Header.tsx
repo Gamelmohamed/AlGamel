@@ -3,9 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Menu, X, Globe, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Globe, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { LOCALES, LOCALE_LABELS, type Locale } from '@/lib/i18n';
+import { COMPANY } from '@/lib/company';
 import type { Dictionary } from '@/lib/dictionaries';
+import SocialLinks from './SocialLinks';
 
 interface HeaderProps {
   locale: Locale;
@@ -43,6 +45,30 @@ export default function Header({ locale, dict }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#173D2B]/10 bg-white/95 backdrop-blur-md">
+      {/* Top Export Desk & Social Strip */}
+      <div className="border-b border-[#C6A15B]/25 bg-[#173D2B] text-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs sm:px-6 lg:px-8">
+          <div className="flex items-center gap-4 text-white/85">
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[#C6A15B]"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#C6A15B]" />
+              <span>{COMPANY.email}</span>
+            </a>
+            <a
+              href={`tel:${COMPANY.phone}`}
+              dir="ltr"
+              className="hidden items-center gap-1.5 transition-colors hover:text-[#C6A15B] sm:inline-flex"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#C6A15B]" />
+              <span>{COMPANY.phoneDisplay}</span>
+            </a>
+          </div>
+          <SocialLinks variant="topbar" />
+        </div>
+      </div>
+
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href={`/${locale}`} className="flex items-center gap-3">

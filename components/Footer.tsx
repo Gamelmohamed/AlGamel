@@ -4,6 +4,7 @@ import { COMPANY } from '@/lib/company';
 import type { Locale } from '@/lib/i18n';
 import type { Dictionary } from '@/lib/dictionaries';
 import { DEFAULT_PRODUCTS, getLocalized } from '@/lib/products-data';
+import SocialLinks from './SocialLinks';
 
 interface FooterProps {
   locale: Locale;
@@ -126,31 +127,8 @@ export default function Footer({ locale, dict }: FooterProps) {
               </li>
             </ul>
 
-            <div className="mt-5 flex items-center gap-3 text-xs text-white/70">
-              <a
-                href={COMPANY.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-white/20 px-2.5 py-1 hover:border-[#C6A15B] hover:text-white"
-              >
-                LinkedIn
-              </a>
-              <a
-                href={COMPANY.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-white/20 px-2.5 py-1 hover:border-[#C6A15B] hover:text-white"
-              >
-                Facebook
-              </a>
-              <a
-                href={COMPANY.social.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-white/20 px-2.5 py-1 hover:border-[#C6A15B] hover:text-white"
-              >
-                YouTube
-              </a>
+            <div className="mt-5">
+              <SocialLinks variant="footer" />
             </div>
           </div>
         </div>

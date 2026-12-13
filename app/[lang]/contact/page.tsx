@@ -4,6 +4,7 @@ import { isValidLocale, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
 import { COMPANY } from '@/lib/company';
 import RfqForm from '@/components/RfqForm';
+import SocialLinks from '@/components/SocialLinks';
 
 export default async function ContactPage({
   params,
@@ -93,6 +94,19 @@ export default async function ContactPage({
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#173D2B]/10 bg-white p-6 shadow-sm">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#173D2B]">
+                {locale === 'ar'
+                  ? 'تابعنا على المنصات الرسمية'
+                  : locale === 'ru'
+                    ? 'Наши официальные каналы'
+                    : 'Official Social Channels'}
+              </h3>
+              <div className="mt-4">
+                <SocialLinks variant="contact" />
               </div>
             </div>
           </div>
