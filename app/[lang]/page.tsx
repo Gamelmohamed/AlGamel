@@ -14,6 +14,7 @@ import { readProducts } from '@/lib/storage';
 import { getLocalized } from '@/lib/products-data';
 import { COMPANY } from '@/lib/company';
 import ProductCard from '@/components/ProductCard';
+import FarmToPortShowcase from '@/components/FarmToPortShowcase';
 import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
@@ -160,6 +161,9 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      {/* 3.5 FROM FARM TO PORT GALLERY & VIDEO */}
+      <FarmToPortShowcase locale={locale} />
 
       {/* 4. SEASONAL AVAILABILITY MATRIX */}
       <section className="bg-white py-16 sm:py-20">
