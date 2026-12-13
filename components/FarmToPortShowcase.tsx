@@ -142,20 +142,27 @@ export default function FarmToPortShowcase({ locale }: FarmToPortShowcaseProps) 
           ))}
         </div>
 
-        {/* Featured Egyptian Orange Farms Video */}
+        {/* Featured Egyptian Orange Farms Videos (YouTube Shorts) */}
         <div className="mt-12 grid items-center gap-8 rounded-3xl border border-[#C6A15B]/30 bg-[#0F291D]/75 p-6 sm:p-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-white/15 bg-black shadow-xl">
-              <div className="relative aspect-video w-full">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${COMPANY.farmVideoId}?rel=0&modestbranding=1`}
-                  title={t.videoTitle}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="absolute inset-0 h-full w-full"
-                />
-              </div>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              {COMPANY.farmVideoIds.map((videoId, index) => (
+                <div
+                  key={videoId}
+                  className="mx-auto w-full max-w-[280px] overflow-hidden rounded-2xl border border-[#C6A15B]/35 bg-black shadow-xl"
+                >
+                  <div className="relative aspect-[9/16] w-full">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1`}
+                      title={`${t.videoTitle} ${index + 1}`}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="absolute inset-0 h-full w-full"
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
