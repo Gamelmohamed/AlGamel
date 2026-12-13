@@ -40,13 +40,27 @@ export async function generateMetadata({
       siteName: COMPANY.brand,
       locale: ogLocale,
       type: 'website',
-      images: ['/images/og-preview.jpg'],
+      images: [
+        {
+          url: '/images/og-preview-v2.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'AL-GAMEL — Egyptian Fresh Produce Export',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: dict.meta.title,
       description: dict.meta.description,
-      images: ['/images/og-preview.jpg'],
+      images: [
+        {
+          url: '/images/og-preview-v2.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'AL-GAMEL — Egyptian Fresh Produce Export',
+        },
+      ],
     },
   };
 }
