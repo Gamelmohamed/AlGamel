@@ -2,7 +2,7 @@ export const COMPANY = {
   brand: 'AL-GAMEL',
   legalName: 'AL-GAMEL Fresh Produce Export',
   domain: 'al-gamel.com',
-  email: 'export.algamel.eg@gmail.com',
+  email: 'export@al-gamel.com',
   phone: '+201024267088',
   phoneDisplay: '+20 102 426 7088',
   whatsappUrl: 'https://wa.me/201024267088',
@@ -26,5 +26,5 @@ export function getSiteUrl(): string {
   if (vercelProd) {
     return `https://${vercelProd.replace(/\/+$/, '')}`;
   }
-  return 'https://al-gamel.vercel.app';
+  return 'https://al-gamel.com';
 }

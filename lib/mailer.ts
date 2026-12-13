@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 import type { RfqRecord } from './storage';
 
-const DEFAULT_RFQ_RECIPIENT = 'gamelmohmed4@gmail.com';
+const DEFAULT_RFQ_RECIPIENT = 'export@al-gamel.com';
 
 function escapeHtml(value: string): string {
   return value
@@ -19,11 +19,11 @@ export interface EmailSendResult {
 }
 
 /**
- * Sends an RFQ notification email via SMTP (defaults to Gmail SMTP).
+ * Sends an RFQ notification email via SMTP (defaults to Spaceship Spacemail SMTP).
  */
 export async function sendRfqEmail(record: RfqRecord): Promise<EmailSendResult> {
   const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.replace(/\s+/g, '');
+  const pass = process.env.SMTP_PASS?.trim();
 
   if (!user || !pass) {
     return {
@@ -33,7 +33,7 @@ export async function sendRfqEmail(record: RfqRecord): Promise<EmailSendResult> 
     };
   }
 
-  const host = (process.env.SMTP_HOST || 'smtp.gmail.com').trim();
+  const host = (process.env.SMTP_HOST || 'mail.spacemail.com').trim();
   const port = Number(process.env.SMTP_PORT || '465');
   const to = (process.env.RFQ_TO_EMAIL || DEFAULT_RFQ_RECIPIENT).trim();
 
