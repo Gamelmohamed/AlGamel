@@ -139,9 +139,6 @@ export default function Footer({ locale, dict }: FooterProps) {
           </p>
           <div className="flex items-center gap-4">
             <span>{COMPANY.domain}</span>
-            <Link href={`/${locale}/admin`} className="hover:text-white/90">
-              {dict.nav.admin}
-            </Link>
           </div>
         </div>
       </div>
