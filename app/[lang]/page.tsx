@@ -7,6 +7,7 @@ import {
   Clock,
   Globe2,
   MessageCircle,
+  FileDown,
 } from 'lucide-react';
 import { isValidLocale, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
@@ -80,6 +81,20 @@ export default async function HomePage({
               >
                 <span>{dict.hero.ctaQuote}</span>
               </Link>
+              <a
+                href={`/downloads/AL-GAMEL-Company-Profile-${locale.toUpperCase()}.pdf`}
+                download={`AL-GAMEL-Company-Profile-${locale.toUpperCase()}.pdf`}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#C6A15B]/60 bg-[#0F291D]/70 px-5 py-3.5 text-sm font-semibold text-[#F6E2B3] backdrop-blur-sm transition-colors hover:bg-[#0F291D]"
+              >
+                <FileDown className="h-4 w-4 text-[#C6A15B]" />
+                <span>
+                  {locale === 'ar'
+                    ? 'تحميل الملف التعريفي (PDF)'
+                    : locale === 'ru'
+                      ? 'Скачать профиль (PDF)'
+                      : 'Company Profile (PDF)'}
+                </span>
+              </a>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-xs font-medium text-white/80 sm:text-sm">

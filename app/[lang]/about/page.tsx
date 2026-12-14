@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ShieldCheck, Target, Eye, CheckCircle2, ArrowRight, Globe2 } from 'lucide-react';
+import { ShieldCheck, Target, Eye, CheckCircle2, ArrowRight, Globe2, FileDown } from 'lucide-react';
 import { isValidLocale, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
 
@@ -26,6 +26,22 @@ export default async function AboutPage({
             {dict.about.title}
           </h1>
           <p className="mt-4 max-w-2xl text-base text-white/80">{dict.about.subtitle}</p>
+          <div className="mt-6">
+            <a
+              href={`/downloads/AL-GAMEL-Company-Profile-${locale.toUpperCase()}.pdf`}
+              download={`AL-GAMEL-Company-Profile-${locale.toUpperCase()}.pdf`}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#C6A15B] px-5 py-3 text-sm font-bold text-[#173D2B] transition-colors hover:bg-[#B38E48]"
+            >
+              <FileDown className="h-4 w-4" />
+              <span>
+                {locale === 'ar'
+                  ? 'تحميل الملف التعريفي للشركة (PDF)'
+                  : locale === 'ru'
+                    ? 'Скачать профиль компании (PDF)'
+                    : 'Download Company Profile (PDF)'}
+              </span>
+            </a>
+          </div>
         </div>
       </section>
 
