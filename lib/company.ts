@@ -10,7 +10,7 @@ export const COMPANY = {
     linkedin: 'https://www.linkedin.com/company/al-gamel/',
     facebook:
       'https://www.facebook.com/people/AL-Gamel/pfbid0hnP19dz7wqnDPJv67KvBf7WiCXJeZ4FGhteBNnBTUwiKnFXcuaBbGdP4Gw3XkdfKl/',
-    youtube: 'https://www.youtube.com/@%D8%A2%D9%84%D8%AC%D9%85%D9%8A%D9%84-%D9%8A2%D9%86',
+    youtube: 'https://www.youtube.com/@al-gamel-export',
   },
   farmVideoIds: ['Sp7ClSugnoI', 'DuF0HJXSi_c'],
 } as const;
