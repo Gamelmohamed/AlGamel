@@ -162,12 +162,12 @@ export const DEFAULT_PRODUCTS: Product[] = [
   {
     slug: 'grapes',
     category: 'fruits',
-    image: '/images/products/flamegrapes.jpg',
+    image: '/images/products/grapes-crimson-cluster.webp',
     gallery: [
-      '/images/products/flamegrapes.jpg',
-      '/images/products/crimson.jpg',
-      '/images/products/black.jpg',
-      '/images/products/superior.jpg',
+      '/images/products/grapes-crimson-cluster.webp',
+      '/images/products/grapes-flame-main.webp',
+      '/images/products/grapes-vineyard-canopy.webp',
+      '/images/products/grapes-vine-closeup.webp',
     ],
     seasonMonths: [5, 6, 7, 8, 9],
     availability: 'off_season',
