@@ -1,8 +1,27 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ShieldCheck, Target, Eye, CheckCircle2, ArrowRight, Globe2, FileDown } from 'lucide-react';
 import { isValidLocale, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
+import { COMPANY } from '@/lib/company';
+import { buildPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) return {};
+  const dict = getDictionary(lang);
+  return buildPageMetadata({
+    lang,
+    path: '/about',
+    title: `${dict.nav.about} | ${COMPANY.brand}`,
+    description: dict.about.subtitle,
+  });
+}
 
 export default async function AboutPage({
   params,

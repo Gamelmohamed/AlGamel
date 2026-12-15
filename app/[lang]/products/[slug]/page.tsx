@@ -13,15 +13,22 @@ import {
   Layers,
   MessageCircle,
 } from 'lucide-react';
-import { isValidLocale, type Locale } from '@/lib/i18n';
+import { isValidLocale, LOCALES, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
 import { getProductBySlug } from '@/lib/storage';
-import { getLocalized } from '@/lib/products-data';
-import { COMPANY } from '@/lib/company';
+import { DEFAULT_PRODUCTS, getLocalized } from '@/lib/products-data';
+import { COMPANY, getSiteUrl } from '@/lib/company';
+import { buildPageMetadata } from '@/lib/seo';
 import RfqForm from '@/components/RfqForm';
 import ProductGallery from '@/components/ProductGallery';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return LOCALES.flatMap((lang) =>
+    DEFAULT_PRODUCTS.map((p) => ({ lang, slug: p.slug }))
+  );
+}
 
 export async function generateMetadata({
   params,
@@ -32,10 +39,14 @@ export async function generateMetadata({
   if (!isValidLocale(lang)) return {};
   const product = await getProductBySlug(slug);
   if (!product) return {};
-  return {
+  return buildPageMetadata({
+    lang,
+    path: `/products/${slug}`,
     title: getLocalized(product.seoTitle, lang),
     description: getLocalized(product.shortDesc, lang),
-  };
+    image: product.image,
+    imageAlt: getLocalized(product.name, lang),
+  });
 }
 
 export default async function ProductDetailPage({
@@ -59,6 +70,20 @@ export default async function ProductDetailPage({
   const badge = statusMap[product.availability];
 
   const productName = getLocalized(product.name, locale);
+  const siteUrl = getSiteUrl();
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: productName,
+    description: getLocalized(product.shortDesc, locale),
+    image: `${siteUrl}${product.image}`,
+    brand: {
+      '@type': 'Brand',
+      name: COMPANY.brand,
+    },
+    countryOfOrigin: 'Egypt',
+    url: `${siteUrl}/${locale}/products/${product.slug}`,
+  };
   const waText = encodeURIComponent(`${dict.productDetail.whatsappPrefill} ${productName}`);
   const waHref = `${COMPANY.whatsappUrl}?text=${waText}`;
 
@@ -103,6 +128,10 @@ export default async function ProductDetailPage({
 
   return (
     <div className="bg-[#F5F3EC] py-10 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           href={`/${locale}/products`}

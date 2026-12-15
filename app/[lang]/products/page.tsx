@@ -1,10 +1,29 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isValidLocale, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
 import { readProducts } from '@/lib/storage';
+import { COMPANY } from '@/lib/company';
+import { buildPageMetadata } from '@/lib/seo';
 import ProductsCatalogClient from '@/components/ProductsCatalogClient';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) return {};
+  const dict = getDictionary(lang);
+  return buildPageMetadata({
+    lang,
+    path: '/products',
+    title: `${dict.nav.products} | ${COMPANY.brand}`,
+    description: dict.productsPage.subtitle,
+  });
+}
 
 export default async function ProductsPage({
   params,

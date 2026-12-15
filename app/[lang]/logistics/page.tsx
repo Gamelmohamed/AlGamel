@@ -1,8 +1,27 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Ship, Truck, FileCheck2, CheckCircle2, ArrowRight } from 'lucide-react';
 import { isValidLocale, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
+import { COMPANY } from '@/lib/company';
+import { buildPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) return {};
+  const dict = getDictionary(lang);
+  return buildPageMetadata({
+    lang,
+    path: '/logistics',
+    title: `${dict.nav.logistics} | ${COMPANY.brand}`,
+    description: dict.logisticsPage.subtitle,
+  });
+}
 
 export default async function LogisticsPage({
   params,

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -14,11 +15,28 @@ import { getDictionary } from '@/lib/dictionaries';
 import { readProducts } from '@/lib/storage';
 import { getLocalized } from '@/lib/products-data';
 import { COMPANY } from '@/lib/company';
+import { buildPageMetadata } from '@/lib/seo';
 import ProductCard from '@/components/ProductCard';
 import FarmToPortShowcase from '@/components/FarmToPortShowcase';
 import { notFound } from 'next/navigation';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) return {};
+  const dict = getDictionary(lang);
+  return buildPageMetadata({
+    lang,
+    path: '',
+    title: dict.meta.title,
+    description: dict.meta.description,
+  });
+}
 
 export default async function HomePage({
   params,
@@ -38,7 +56,7 @@ export default async function HomePage({
       <section className="relative overflow-hidden bg-[#173D2B] text-white">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-80"
-          style={{ backgroundImage: "url('/images/hero.jpg')" }}
+          style={{ backgroundImage: "url('/images/hero.webp')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-[#0F291D]/75 via-[#173D2B]/45 to-[#173D2B]/15" />
 
@@ -137,7 +155,7 @@ export default async function HomePage({
           </div>
           <div className="relative overflow-hidden rounded-2xl border border-[#173D2B]/10 shadow-md">
             <img
-              src="/images/nat-1-large.jpg"
+              src="/images/nat-1-large.webp"
               alt="Egyptian Agricultural Export"
               className="h-72 w-full object-cover sm:h-88"
             />

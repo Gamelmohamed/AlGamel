@@ -42,6 +42,7 @@ export default function RfqForm({
     destinationPort: '',
     deliveryDate: '',
     additionalNotes: '',
+    website: '', // Honeypot anti-spam field
   });
 
   const [submitting, setSubmitting] = useState(false);
@@ -129,6 +130,20 @@ export default function RfqForm({
           <span>{error}</span>
         </div>
       )}
+
+      {/* Honeypot field hidden from real users to catch automated spam bots */}
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="rfq-website">Website</label>
+        <input
+          id="rfq-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={(e) => setForm({ ...form, website: e.target.value })}
+        />
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

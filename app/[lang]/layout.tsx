@@ -19,24 +19,13 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
   const dict = getDictionary(lang);
-  const siteUrl = getSiteUrl();
   const ogLocale = lang === 'ar' ? 'ar_EG' : lang === 'ru' ? 'ru_RU' : 'en_US';
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    alternates: {
-      canonical: `/${lang}`,
-      languages: {
-        en: '/en',
-        ar: '/ar',
-        ru: '/ru',
-        'x-default': '/en',
-      },
-    },
     openGraph: {
       title: dict.meta.title,
       description: dict.meta.description,
-      url: `${siteUrl}/${lang}`,
       siteName: COMPANY.brand,
       locale: ogLocale,
       type: 'website',

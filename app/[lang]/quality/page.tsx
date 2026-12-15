@@ -1,8 +1,27 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ShieldCheck, CheckCircle2, ArrowRight, Snowflake, SearchCheck } from 'lucide-react';
 import { isValidLocale, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
+import { COMPANY } from '@/lib/company';
+import { buildPageMetadata } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) return {};
+  const dict = getDictionary(lang);
+  return buildPageMetadata({
+    lang,
+    path: '/quality',
+    title: `${dict.nav.quality} | ${COMPANY.brand}`,
+    description: dict.qualityPage.subtitle,
+  });
+}
 
 export default async function QualityPage({
   params,
@@ -68,7 +87,7 @@ export default async function QualityPage({
             <div className="flex flex-col justify-between rounded-xl bg-[#173D2B] p-6 text-white lg:col-span-5">
               <div>
                 <img
-                  src="/images/nat-3-large.jpg"
+                  src="/images/nat-3-large.webp"
                   alt="Export Quality Inspection"
                   className="h-44 w-full rounded-lg object-cover"
                 />

@@ -1,10 +1,28 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Mail, MessageCircle, MapPin, Clock } from 'lucide-react';
 import { isValidLocale, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/lib/dictionaries';
 import { COMPANY } from '@/lib/company';
+import { buildPageMetadata } from '@/lib/seo';
 import RfqForm from '@/components/RfqForm';
 import SocialLinks from '@/components/SocialLinks';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) return {};
+  const dict = getDictionary(lang);
+  return buildPageMetadata({
+    lang,
+    path: '/contact',
+    title: `${dict.nav.contact} | ${COMPANY.brand}`,
+    description: dict.contactPage.subtitle,
+  });
+}
 
 export default async function ContactPage({
   params,

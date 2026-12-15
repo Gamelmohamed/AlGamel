@@ -46,6 +46,7 @@ export const metadata: Metadata = {
     : undefined,
   icons: {
     icon: '/images/favicon.png',
+    apple: '/images/apple-touch-icon.png',
   },
 };
 

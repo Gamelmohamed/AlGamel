@@ -39,7 +39,6 @@ async function ensureDataDir() {
 }
 
 export async function readProducts(): Promise<Product[]> {
-  await ensureDataDir();
   try {
     const raw = await fs.readFile(PRODUCTS_FILE, 'utf-8');
     const parsed = JSON.parse(raw);
@@ -47,9 +46,14 @@ export async function readProducts(): Promise<Product[]> {
       return parsed;
     }
   } catch {
-    // Initialize file on first run
+    // Fall back to default products if file is missing or unavailable
   }
-  await fs.writeFile(PRODUCTS_FILE, JSON.stringify(DEFAULT_PRODUCTS, null, 2), 'utf-8');
+  try {
+    await ensureDataDir();
+    await fs.writeFile(PRODUCTS_FILE, JSON.stringify(DEFAULT_PRODUCTS, null, 2), 'utf-8');
+  } catch {
+    // Read-only serverless filesystem (e.g. Vercel) — safe to ignore
+  }
   return DEFAULT_PRODUCTS;
 }
 

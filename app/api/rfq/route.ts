@@ -12,6 +12,39 @@ const VALID_STATUSES: RfqStatus[] = [
   'Lost',
 ];
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const RATE_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const RATE_MAX_REQUESTS = 5;
+const rateBuckets = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const timestamps = (rateBuckets.get(ip) || []).filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (timestamps.length >= RATE_MAX_REQUESTS) {
+    rateBuckets.set(ip, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  rateBuckets.set(ip, timestamps);
+  // Keep memory bounded across long-lived warm serverless instances
+  if (rateBuckets.size > 1000) {
+    for (const [key, list] of rateBuckets.entries()) {
+      if (list.every((ts) => now - ts >= RATE_WINDOW_MS)) rateBuckets.delete(key);
+    }
+  }
+  return false;
+}
+
+function getClientIp(req: Request): string {
+  const forwarded = req.headers.get('x-forwarded-for');
+  if (forwarded) return forwarded.split(',')[0].trim();
+  return req.headers.get('x-real-ip') || 'unknown';
+}
+
+function cleanField(value: unknown, maxLen = 200): string {
+  return String(value || '').trim().slice(0, maxLen);
+}
+
 export async function GET(req: Request) {
   if (!isAdminAuthorized(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -23,6 +56,27 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
+
+    // Honeypot check: bots fill the invisible `website` field
+    if (body.website && String(body.website).trim().length > 0) {
+      return NextResponse.json(
+        {
+          success: true,
+          inquiry: { reference: `ALG-${new Date().getFullYear()}-0000` },
+          emailSent: false,
+        },
+        { status: 201 }
+      );
+    }
+
+    const ip = getClientIp(req);
+    if (isRateLimited(ip)) {
+      return NextResponse.json(
+        { error: 'Too many inquiries submitted. Please wait a few minutes and try again.' },
+        { status: 429 }
+      );
+    }
+
     const required = ['companyName', 'email'];
     for (const field of required) {
       if (!body[field] || String(body[field]).trim().length === 0) {
@@ -33,25 +87,25 @@ export async function POST(req: Request) {
       }
     }
 
-    const emailStr = String(body.email).trim();
-    if (!emailStr.includes('@') || !emailStr.includes('.')) {
+    const emailStr = cleanField(body.email, 254);
+    if (!EMAIL_RE.test(emailStr)) {
       return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
     }
 
     const payload = {
-      fullName: String(body.fullName || '').trim(),
-      companyName: String(body.companyName).trim(),
+      fullName: cleanField(body.fullName, 120),
+      companyName: cleanField(body.companyName, 160),
       email: emailStr,
-      country: String(body.country || '').trim(),
-      whatsapp: String(body.whatsapp || '').trim(),
-      product: String(body.product || '').trim(),
-      quantity: String(body.quantity || '').trim(),
-      packaging: String(body.packaging || '').trim(),
-      destinationPort: String(body.destinationPort || '').trim(),
-      deliveryDate: String(body.deliveryDate || '').trim(),
-      additionalNotes: String(body.additionalNotes || '').trim(),
-      locale: String(body.locale || 'en'),
-      source: String(body.source || 'website-rfq'),
+      country: cleanField(body.country, 100),
+      whatsapp: cleanField(body.whatsapp, 40),
+      product: cleanField(body.product, 120),
+      quantity: cleanField(body.quantity, 100),
+      packaging: cleanField(body.packaging, 160),
+      destinationPort: cleanField(body.destinationPort, 120),
+      deliveryDate: cleanField(body.deliveryDate, 60),
+      additionalNotes: cleanField(body.additionalNotes, 2000),
+      locale: cleanField(body.locale || 'en', 10),
+      source: cleanField(body.source || 'website-rfq', 80),
     };
 
     let record: RfqRecord;
