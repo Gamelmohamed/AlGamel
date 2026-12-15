@@ -58,8 +58,8 @@ export default async function AboutPage({
           </div>
           <div className="overflow-hidden rounded-2xl border border-[#173D2B]/10 shadow-md">
             <img
-              src="/images/nat-2-large.jpg"
-              alt="AL-GAMEL Agricultural Exports"
+              src="/images/about-quality-inspection.webp"
+              alt="AL-GAMEL Quality Inspection & Agricultural Exports"
               className="h-80 w-full object-cover sm:h-96"
             />
           </div>
