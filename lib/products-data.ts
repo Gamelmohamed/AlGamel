@@ -35,7 +35,16 @@ export const DEFAULT_PRODUCTS: Product[] = [
     slug: 'oranges',
     category: 'fruits',
     image: '/images/products/orange-valencia.webp',
-    gallery: ['/images/products/orange-valencia.webp', '/images/products/orange2.avif'],
+    gallery: [
+      '/images/products/orange-valencia.webp',
+      '/images/products/orange2.avif',
+      '/images/products/orange-bulk.webp',
+      '/images/products/orange-single.webp',
+      '/images/products/orange-tree.webp',
+      '/images/products/orange-halves.webp',
+      '/images/products/orange-harvest.webp',
+      '/images/products/orange-carton.webp',
+    ],
     seasonMonths: [11, 12, 1, 2, 3, 4, 5],
     availability: 'in_season',
     name: {
