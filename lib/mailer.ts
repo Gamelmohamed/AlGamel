@@ -46,13 +46,13 @@ export async function sendRfqEmail(record: RfqRecord): Promise<EmailSendResult> 
 
   const rows: Array<[string, string]> = [
     ['Reference', record.reference],
-    ['Full Name', record.fullName],
+    ['Full Name', record.fullName || '-'],
     ['Company', record.companyName],
     ['Email', record.email],
     ['WhatsApp / Phone', record.whatsapp || '-'],
-    ['Country', record.country],
-    ['Product', record.product],
-    ['Quantity', record.quantity],
+    ['Country', record.country || '-'],
+    ['Product', record.product || '-'],
+    ['Quantity', record.quantity || '-'],
     ['Packaging', record.packaging || '-'],
     ['Destination Port', record.destinationPort || '-'],
     ['Delivery Date', record.deliveryDate || '-'],
@@ -87,7 +87,7 @@ export async function sendRfqEmail(record: RfqRecord): Promise<EmailSendResult> 
       from: `"AL-GAMEL Website" <${user}>`,
       to,
       replyTo: record.email,
-      subject: `New RFQ [${record.reference}] - ${record.product} (${record.companyName})`,
+      subject: `New RFQ [${record.reference}] - ${record.product || 'General Inquiry'} (${record.companyName})`,
       text,
       html,
     });

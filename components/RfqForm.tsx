@@ -133,11 +133,10 @@ export default function RfqForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#252B27]/80">
-            {dict.rfqForm.fullName} *
+            {dict.rfqForm.fullName}
           </label>
           <input
             type="text"
-            required
             value={form.fullName}
             onChange={(e) => setForm({ ...form, fullName: e.target.value })}
             placeholder={dict.rfqForm.fullNamePh}
@@ -190,11 +189,10 @@ export default function RfqForm({
 
         <div>
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#252B27]/80">
-            {dict.rfqForm.country} *
+            {dict.rfqForm.country}
           </label>
           <input
             type="text"
-            required
             value={form.country}
             onChange={(e) => setForm({ ...form, country: e.target.value })}
             placeholder={dict.rfqForm.countryPh}
@@ -204,10 +202,9 @@ export default function RfqForm({
 
         <div>
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#252B27]/80">
-            {dict.rfqForm.product} *
+            {dict.rfqForm.product}
           </label>
           <select
-            required
             value={form.product}
             onChange={(e) => setForm({ ...form, product: e.target.value })}
             className="w-full rounded-lg border border-[#173D2B]/20 bg-[#F5F3EC]/40 px-3.5 py-2.5 text-sm text-[#252B27] outline-none focus:border-[#173D2B] focus:bg-white"
@@ -223,11 +220,10 @@ export default function RfqForm({
 
         <div>
           <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#252B27]/80">
-            {dict.rfqForm.quantity} *
+            {dict.rfqForm.quantity}
           </label>
           <input
             type="text"
-            required
             value={form.quantity}
             onChange={(e) => setForm({ ...form, quantity: e.target.value })}
             placeholder={dict.rfqForm.quantityPh}

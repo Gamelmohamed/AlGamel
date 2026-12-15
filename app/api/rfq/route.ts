@@ -23,7 +23,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const required = ['fullName', 'companyName', 'email', 'country', 'product', 'quantity'];
+    const required = ['companyName', 'email'];
     for (const field of required) {
       if (!body[field] || String(body[field]).trim().length === 0) {
         return NextResponse.json(
@@ -39,13 +39,13 @@ export async function POST(req: Request) {
     }
 
     const payload = {
-      fullName: String(body.fullName).trim(),
+      fullName: String(body.fullName || '').trim(),
       companyName: String(body.companyName).trim(),
       email: emailStr,
-      country: String(body.country).trim(),
+      country: String(body.country || '').trim(),
       whatsapp: String(body.whatsapp || '').trim(),
-      product: String(body.product).trim(),
-      quantity: String(body.quantity).trim(),
+      product: String(body.product || '').trim(),
+      quantity: String(body.quantity || '').trim(),
       packaging: String(body.packaging || '').trim(),
       destinationPort: String(body.destinationPort || '').trim(),
       deliveryDate: String(body.deliveryDate || '').trim(),
